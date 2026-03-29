@@ -1,0 +1,267 @@
+@BaseUrl = http://localhost:5183
+@ValidToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.test_token_1
+@InvalidToken = invalid_token_xyz
+
+### ============================================
+### AUTHENTICATION TESTS
+### ============================================
+
+### GET all users - WITHOUT TOKEN (Should return 401)
+GET {{BaseUrl}}/api/users
+Accept: application/json
+
+###
+
+### GET all users - WITH INVALID TOKEN (Should return 401)
+GET {{BaseUrl}}/api/users
+Authorization: Bearer {{InvalidToken}}
+Accept: application/json
+
+###
+
+### ============================================
+### GET TESTS (WITH VALID TOKEN)
+### ============================================
+
+### GET all users - WITH VALID TOKEN
+GET {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Accept: application/json
+
+###
+
+### GET user by ID (valid) - WITH VALID TOKEN
+GET {{BaseUrl}}/api/users/1
+Authorization: Bearer {{ValidToken}}
+Accept: application/json
+
+###
+
+### GET user by ID (not found) - WITH VALID TOKEN
+GET {{BaseUrl}}/api/users/999
+Authorization: Bearer {{ValidToken}}
+Accept: application/json
+
+###
+
+### GET user by ID (negative ID - invalid) - WITH VALID TOKEN
+GET {{BaseUrl}}/api/users/-1
+Authorization: Bearer {{ValidToken}}
+Accept: application/json
+
+###
+
+### ============================================
+### POST TESTS (WITH VALID TOKEN)
+### ============================================
+
+### POST - Create a new user (valid) - WITH VALID TOKEN
+POST {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "Alice Wilson",
+  "email": "alice@example.com",
+  "phoneNumber": "555-0004"
+}
+
+###
+
+### POST - Create user (missing name) - WITH VALID TOKEN
+POST {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "test@example.com",
+  "phoneNumber": "555-0005"
+}
+
+###
+
+### POST - Create user (missing email) - WITH VALID TOKEN
+POST {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "",
+  "phoneNumber": "555-0006"
+}
+
+###
+
+### POST - Create user (invalid email format) - WITH VALID TOKEN
+POST {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "Invalid Email",
+  "email": "notanemail",
+  "phoneNumber": "555-0007"
+}
+
+###
+
+### POST - Create user (name too short) - WITH VALID TOKEN
+POST {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "A",
+  "email": "test@example.com",
+  "phoneNumber": "555-0008"
+}
+
+###
+
+### POST - Create user (name too long) - WITH VALID TOKEN
+POST {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "This is a very long name that exceeds the maximum character limit of 100 characters which should be rejected by the api",
+  "email": "test@example.com",
+  "phoneNumber": "555-0009"
+}
+
+###
+
+### POST - Create user (invalid phone format) - WITH VALID TOKEN
+POST {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "Valid User",
+  "email": "valid@example.com",
+  "phoneNumber": "555-@@@@"
+}
+
+###
+
+### POST - Create user (duplicate email) - WITH VALID TOKEN
+POST {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "Duplicate John",
+  "email": "john@example.com",
+  "phoneNumber": "555-9999"
+}
+
+###
+
+### POST - Create user (with whitespace to trim) - WITH VALID TOKEN
+POST {{BaseUrl}}/api/users
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "  Whitespace User  ",
+  "email": "  whitespace@example.com  ",
+  "phoneNumber": "  555-0010  "
+}
+
+###
+
+### ============================================
+### PUT TESTS (WITH VALID TOKEN)
+### ============================================
+
+### PUT - Update existing user (valid) - WITH VALID TOKEN
+PUT {{BaseUrl}}/api/users/1
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "email": "john.updated@example.com",
+  "phoneNumber": "555-9999"
+}
+
+###
+
+### PUT - Update non-existent user - WITH VALID TOKEN
+PUT {{BaseUrl}}/api/users/999
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "Ghost User",
+  "email": "ghost@example.com",
+  "phoneNumber": "555-1111"
+}
+
+###
+
+### PUT - Update with invalid ID - WITH VALID TOKEN
+PUT {{BaseUrl}}/api/users/-5
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "Invalid ID",
+  "email": "invalid@example.com",
+  "phoneNumber": "555-2222"
+}
+
+###
+
+### PUT - Update with invalid email format - WITH VALID TOKEN
+PUT {{BaseUrl}}/api/users/1
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "invalidemail",
+  "phoneNumber": "555-0001"
+}
+
+###
+
+### PUT - Update with duplicate email - WITH VALID TOKEN
+PUT {{BaseUrl}}/api/users/1
+Authorization: Bearer {{ValidToken}}
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "jane@example.com",
+  "phoneNumber": "555-0001"
+}
+
+###
+
+### ============================================
+### DELETE TESTS (WITH VALID TOKEN)
+### ============================================
+
+### DELETE - Remove existing user - WITH VALID TOKEN
+DELETE {{BaseUrl}}/api/users/2
+Authorization: Bearer {{ValidToken}}
+Accept: application/json
+
+###
+
+### DELETE - Remove non-existent user - WITH VALID TOKEN
+DELETE {{BaseUrl}}/api/users/999
+Authorization: Bearer {{ValidToken}}
+Accept: application/json
+
+###
+
+### DELETE - Remove with invalid ID - WITH VALID TOKEN
+DELETE {{BaseUrl}}/api/users/-1
+Authorization: Bearer {{ValidToken}}
+Accept: application/json
+
+###

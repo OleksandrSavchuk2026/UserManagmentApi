@@ -1,0 +1,43 @@
+@UserManagementApi_HostAddress = http://localhost:5183
+
+### GET all users
+GET {{UserManagementApi_HostAddress}}/api/users
+Accept: application/json
+
+###
+
+### GET user by ID
+GET {{UserManagementApi_HostAddress}}/api/users/1
+Accept: application/json
+
+###
+
+### POST - Create a new user
+POST {{UserManagementApi_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Alice Wilson",
+  "email": "alice@example.com",
+  "phoneNumber": "555-0004"
+}
+
+###
+
+### PUT - Update an existing user
+PUT {{UserManagementApi_HostAddress}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "email": "john.updated@example.com",
+  "phoneNumber": "555-9999"
+}
+
+###
+
+### DELETE - Remove a user by ID
+DELETE {{UserManagementApi_HostAddress}}/api/users/2
+Accept: application/json
+
+###
